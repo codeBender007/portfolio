@@ -1,0 +1,47 @@
+<section id="skills" class="skills">
+  <!-- Animated Background -->
+  <div class="section-background">
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+  </div>
+
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <span class="section-tag">What I Do</span>
+      <h2 class="section-title">
+        Skills & <span class="gradient-text">Expertise</span>
+      </h2>
+      <p class="section-subtitle">Technologies and tools I work with to bring ideas to life</p>
+    </div>
+
+    <!-- Skills Grid -->
+    <div class="skills-wrapper">
+      <div *ngFor="let category of skillCategories; let i = index" 
+           class="skill-category-card"
+           [style.animation-delay]="i * 0.15 + 's'">
+        <div class="category-header">
+          <div class="category-icon">
+            <ng-container [ngSwitch]="category.title">
+              <span *ngSwitchCase="'Frontend'">🎨</span>
+              <span *ngSwitchCase="'Backend'">⚙️</span>
+              <span *ngSwitchCase="'Developer Tools'">🛠️</span>
+              <span *ngSwitchCase="'Soft Skills'">💡</span>
+            </ng-container>
+          </div>
+          <h3 class="category-title">{{ category.title }}</h3>
+        </div>
+        
+        <div class="skills-grid">
+          <div *ngFor="let skill of category.skills; let j = index" 
+               class="skill-badge"
+               [style.animation-delay]="(i * 0.15 + j * 0.05 + 0.3) + 's'">
+            <span class="skill-icon">{{ skill.icon }}</span>
+            <span class="skill-name">{{ skill.name }}</span>
+            <div class="skill-glow"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

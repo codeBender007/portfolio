@@ -1,0 +1,55 @@
+<section id="education" class="education">
+  <!-- Animated Background -->
+  <div class="section-background">
+    <div class="wave-pattern"></div>
+  </div>
+
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <span class="section-tag">My Journey</span>
+      <h2 class="section-title">
+        Education & <span class="gradient-text">Learning Path</span>
+      </h2>
+      <p class="section-subtitle">Building strong foundations in computer science and technology</p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="education-timeline">
+      <div class="timeline-line"></div>
+      
+      <div *ngFor="let edu of educationList; let i = index; let isLast = last" 
+           class="timeline-item"
+           [class.last-item]="isLast"
+           [style.animation-delay]="i * 0.2 + 's'">
+        <!-- Timeline Node -->
+        <div class="timeline-node">
+          <div class="node-outer">
+            <div class="node-inner">
+              <span class="node-icon">{{ edu.icon }}</span>
+            </div>
+          </div>
+          <div class="node-line"></div>
+        </div>
+
+        <!-- Education Card -->
+        <div class="education-card">
+          <div class="card-glow"></div>
+          <div class="period-badge">{{ edu.period }}</div>
+          <h3 class="degree-title">{{ edu.degree }}</h3>
+          <div class="institution-info">
+            <span class="institution-name">{{ edu.institution }}</span>
+            <div class="location">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke-width="2"/>
+                <circle cx="12" cy="10" r="3" stroke-width="2"/>
+              </svg>
+              <span>{{ edu.location }}</span>
+            </div>
+          </div>
+          <div class="card-decoration"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

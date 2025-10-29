@@ -1,0 +1,51 @@
+<section id="achievements" class="achievements">
+  <!-- Animated Background -->
+  <div class="section-background">
+    <div class="gradient-waves"></div>
+  </div>
+
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <span class="section-tag">Milestones</span>
+      <h2 class="section-title">
+        My <span class="gradient-text">Achievements</span>
+      </h2>
+      <p class="section-subtitle">Celebrating successes and continuous growth</p>
+    </div>
+
+    <!-- Achievements Grid -->
+    <div class="achievements-grid">
+      <div *ngFor="let achievement of achievements; let i = index" 
+           class="achievement-card"
+           [style.animation-delay]="i * 0.1 + 's'">
+        <!-- Card Background Pattern -->
+        <div class="card-pattern"></div>
+        <div class="card-glow"></div>
+
+        <!-- Achievement Header -->
+        <div class="achievement-header">
+          <div class="achievement-icon-wrapper">
+            <div class="icon-ring"></div>
+            <span class="achievement-icon">{{ achievement.icon }}</span>
+          </div>
+          <span class="achievement-category">{{ achievement.category }}</span>
+        </div>
+
+        <!-- Achievement Content -->
+        <div class="achievement-content">
+          <h3 class="achievement-title">{{ achievement.title }}</h3>
+          <p class="achievement-description">{{ achievement.description }}</p>
+        </div>
+
+        <!-- Achievement Badge -->
+        <div class="achievement-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M5 13l4 4L19 7" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Completed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

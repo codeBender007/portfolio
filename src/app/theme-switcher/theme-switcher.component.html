@@ -1,0 +1,60 @@
+<div class="theme-switcher" [class.open]="isOpen">
+  <button 
+    class="theme-toggle-btn" 
+    (click)="toggleMenu()"
+    data-cursor-hover
+    aria-label="Toggle theme menu">
+    <svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <circle cx="12" cy="12" r="5" stroke-width="2"/>
+      <line x1="12" y1="1" x2="12" y2="3" stroke-width="2" stroke-linecap="round"/>
+      <line x1="12" y1="21" x2="12" y2="23" stroke-width="2" stroke-linecap="round"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke-width="2" stroke-linecap="round"/>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke-width="2" stroke-linecap="round"/>
+      <line x1="1" y1="12" x2="3" y2="12" stroke-width="2" stroke-linecap="round"/>
+      <line x1="21" y1="12" x2="23" y2="12" stroke-width="2" stroke-linecap="round"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke-width="2" stroke-linecap="round"/>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span class="theme-toggle-text">Themes</span>
+  </button>
+
+  <div class="theme-menu" [class.show]="isOpen">
+    <div class="theme-menu-header">
+      <h3>Choose Theme</h3>
+      <button class="close-btn" (click)="toggleMenu()" data-cursor-hover aria-label="Close theme menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <line x1="18" y1="6" x2="6" y2="18" stroke-width="2" stroke-linecap="round"/>
+          <line x1="6" y1="6" x2="18" y2="18" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    
+    <div class="theme-options">
+      @for (theme of themes; track theme.name) {
+        <button
+          class="theme-option"
+          [class.active]="isCurrentTheme(theme.name)"
+          (click)="selectTheme(theme.name)"
+          data-cursor-hover>
+          <div class="theme-preview">
+            @for (color of theme.colors; track color) {
+              <span class="color-dot" [style.background]="color"></span>
+            }
+          </div>
+          <div class="theme-info">
+            <span class="theme-name">{{ theme.label }}</span>
+            @if (isCurrentTheme(theme.name)) {
+              <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polyline points="20 6 9 17 4 12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            }
+          </div>
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+@if (isOpen) {
+  <div class="theme-overlay" (click)="toggleMenu()"></div>
+}

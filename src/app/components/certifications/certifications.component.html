@@ -1,0 +1,55 @@
+<section id="certifications" class="certifications">
+  <!-- Animated Background -->
+  <div class="section-background">
+    <div class="particle-field"></div>
+  </div>
+
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <span class="section-tag">Learning Journey</span>
+      <h2 class="section-title">
+        Courses & <span class="gradient-text">Certifications</span>
+      </h2>
+      <p class="section-subtitle">Continuous learning and professional development</p>
+    </div>
+
+    <!-- Certifications Grid -->
+    <div class="certifications-grid">
+      <div *ngFor="let cert of certifications; let i = index" 
+           class="cert-card"
+           [style.animation-delay]="i * 0.15 + 's'">
+        <!-- Card Decoration -->
+        <div class="card-corner"></div>
+        <div class="card-glow"></div>
+
+        <!-- Certificate Icon -->
+        <div class="cert-icon-wrapper">
+          <div class="icon-background"></div>
+          <span class="cert-icon">{{ cert.icon }}</span>
+        </div>
+
+        <!-- Certificate Content -->
+        <div class="cert-content">
+          <div class="cert-period-badge">{{ cert.period }}</div>
+          <h3 class="cert-name">{{ cert.name }}</h3>
+          <div class="cert-provider">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-width="2"/>
+            </svg>
+            <span>{{ cert.provider }}</span>
+          </div>
+          <p class="cert-description">{{ cert.description }}</p>
+        </div>
+
+        <!-- Verified Badge -->
+        <div class="verified-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Verified</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

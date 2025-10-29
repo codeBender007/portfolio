@@ -1,0 +1,32 @@
+<div class="cursor-container" *ngIf="!isMobile">
+  <!-- Main cursor -->
+  <div 
+    [class]="getCursorClasses()"
+    [style.left.px]="cursorX"
+    [style.top.px]="cursorY">
+    <div class="cursor-inner"></div>
+    <div class="cursor-glow"></div>
+  </div>
+
+  <!-- Cursor ring -->
+  <div 
+    class="cursor-ring"
+    [class.hovering]="isHovering"
+    [class.clicking]="isClicking"
+    [style.left.px]="cursorX"
+    [style.top.px]="cursorY">
+  </div>
+
+  <!-- Particle trail -->
+  <div class="particles">
+    <div 
+      *ngFor="let particle of particles"
+      class="particle"
+      [style.left.px]="particle.x"
+      [style.top.px]="particle.y"
+      [style.width.px]="particle.size"
+      [style.height.px]="particle.size"
+      [style.opacity]="particle.opacity">
+    </div>
+  </div>
+</div>

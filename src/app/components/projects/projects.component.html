@@ -1,0 +1,95 @@
+<section id="projects" class="projects">
+  <!-- Animated Background -->
+  <div class="section-background">
+    <div class="gradient-mesh"></div>
+  </div>
+
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <span class="section-tag">Portfolio</span>
+      <h2 class="section-title">
+        Featured <span class="gradient-text">Projects</span>
+      </h2>
+      <p class="section-subtitle">Building solutions that make a real difference</p>
+    </div>
+
+    <!-- Projects Showcase -->
+    <div class="projects-showcase">
+      <div *ngFor="let project of projects; let i = index" 
+           class="project-card-wrapper"
+           [style.animation-delay]="i * 0.2 + 's'">
+        <!-- Project Number Badge -->
+        <div class="project-number">
+          <span class="number-text">0{{ i + 1 }}</span>
+        </div>
+
+        <!-- Main Project Card -->
+        <div class="project-card"
+             [class.activated]="isProjectActivated(i)"
+             (mouseenter)="activateProject(i)">
+          <div class="card-glow"></div>
+          
+          <!-- Project Header -->
+          <div class="project-header">
+            <div class="project-icon-wrapper">
+              <span class="project-icon">{{ project.icon }}</span>
+            </div>
+            <h3 class="project-title">{{ project.title }}</h3>
+          </div>
+
+          <!-- Project Description -->
+          <p class="project-description">{{ project.description }}</p>
+
+          <!-- Project Goal -->
+          <div class="project-section">
+            <div class="section-label">
+              <span class="label-icon">🎯</span>
+              <span>Project Goal</span>
+            </div>
+            <p class="section-content">{{ project.goal }}</p>
+          </div>
+
+          <!-- Tech Stack -->
+          <div class="project-section">
+            <div class="section-label">
+              <span class="label-icon">💻</span>
+              <span>Tech Stack</span>
+            </div>
+            <div class="tech-stack-grid">
+              <span *ngFor="let tech of project.techStack" class="tech-badge">
+                {{ tech }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Key Features -->
+          <div class="project-section">
+            <div class="section-label">
+              <span class="label-icon">✨</span>
+              <span>Key Features</span>
+            </div>
+            <ul class="features-list">
+              <li *ngFor="let feature of project.features">
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <span>{{ feature }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Project Link -->
+          <div class="project-footer">
+            <button class="view-project-btn">
+              <span>View Details</span>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

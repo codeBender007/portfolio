@@ -1,0 +1,56 @@
+<header [class.scrolled]="isScrolled">
+  <nav class="nav-container">
+    <!-- Logo with Animation -->
+    <div class="logo" (click)="scrollToSection('#home')">
+      <div class="logo-wrapper">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-text">MA</span>
+        <span class="logo-bracket">/&gt;</span>
+      </div>
+      <div class="logo-underline"></div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <ul class="nav-links">
+      <li *ngFor="let item of navItems; let i = index" [style.animation-delay]="(i * 0.1) + 's'">
+        <a (click)="scrollToSection(item.link)" class="nav-link">
+          <span class="link-text">{{ item.label }}</span>
+          <span class="link-indicator"></span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen" aria-label="Toggle menu">
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" [class.open]="isMobileMenuOpen">
+    <div class="mobile-menu-content">
+      <div class="mobile-header">
+        <h3 class="mobile-title">Navigation</h3>
+        <button class="close-btn" (click)="toggleMobileMenu()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="18" y1="6" x2="6" y2="18" stroke-width="2"/>
+            <line x1="6" y1="6" x2="18" y2="18" stroke-width="2"/>
+          </svg>
+        </button>
+      </div>
+      
+      <ul class="mobile-links">
+        <li *ngFor="let item of navItems; let i = index">
+          <a (click)="scrollToSection(item.link)" class="mobile-link">
+            <span class="mobile-text">{{ item.label }}</span>
+            <svg class="mobile-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>
